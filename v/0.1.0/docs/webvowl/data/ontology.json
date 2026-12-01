@@ -22,11 +22,6 @@
       "editorialNote" : [ {
         "identifier" : "editorialNote",
         "language" : "en",
-        "value" : "OPEN ISSUE OI-3 (Core consistency): in Core 0.9.0, cfc:Component is unsatisfiable because cfc:hasOrigin has the two domains cfc:Assembly and cfc:Component, which are disjoint. This ontology follows the intended semantics (rps:ReprocessedComponent is a subclass of cfc:Component) and does not work around it. The modelling requirements of the Core are owned by A01; the correction is pending there.",
-        "type" : "label"
-      }, {
-        "identifier" : "editorialNote",
-        "language" : "en",
         "value" : "OPEN ISSUE OI-2 (uncertainty representation): the representation of measurement and prediction uncertainty (qudt:standardUncertainty, rps:hasCoverageFactor, rps:hasConfidenceLevel, rps:hasLowerPredictionBound, rps:hasUpperPredictionBound, rps:hasUncertaintyEvaluationMethod, rps:UncertaintyEvaluationMethod) is accepted by INF for now but must be aligned with the uncertainty models of subprojects B03 and A03.",
         "type" : "label"
       }, {
@@ -37,12 +32,17 @@
       }, {
         "identifier" : "editorialNote",
         "language" : "en",
+        "value" : "OPEN ISSUE OI-4 (Perpetual Product Ontology): version 0.0.1 is referenced but not imported, because it re-declares Core properties with domains and ranges that conflict with Core 0.9.0 (e.g. cfc:hasFinalWorkpiece). To be imported once the two ontologies are harmonised.",
+        "type" : "label"
+      }, {
+        "identifier" : "editorialNote",
+        "language" : "en",
         "value" : "OPEN ISSUE OI-5 (further domain ontologies): an alignment to Onto3D was requested but not yet carried out because the intended ontology and namespace could not be identified unambiguously. QUDT is referenced but not imported because of its size.",
         "type" : "label"
       }, {
         "identifier" : "editorialNote",
         "language" : "en",
-        "value" : "OPEN ISSUE OI-4 (Perpetual Product Ontology): version 0.0.1 is referenced but not imported, because it re-declares Core properties with domains and ranges that conflict with Core 0.9.0 (e.g. cfc:hasFinalWorkpiece). To be imported once the two ontologies are harmonised.",
+        "value" : "OPEN ISSUE OI-3 (Core consistency): in Core 0.9.0, cfc:Component is unsatisfiable because cfc:hasOrigin has the two domains cfc:Assembly and cfc:Component, which are disjoint. This ontology follows the intended semantics (rps:ReprocessedComponent is a subclass of cfc:Component) and does not work around it. The modelling requirements of the Core are owned by A01; the correction is pending there.",
         "type" : "label"
       } ],
       "license" : [ {
@@ -69,16 +69,22 @@
         "value" : "rps",
         "type" : "label"
       } ],
+      "modified" : [ {
+        "identifier" : "modified",
+        "language" : "undefined",
+        "value" : "2026-10-15",
+        "type" : "label"
+      } ],
       "publisher" : [ {
         "identifier" : "publisher",
         "language" : "en",
         "value" : "Collaborative Research Centre SFB 1574 Circular Factory for the Perpetual Product, Karlsruhe Institute of Technology (KIT)",
         "type" : "label"
       } ],
-      "modified" : [ {
-        "identifier" : "modified",
+      "versionInfo" : [ {
+        "identifier" : "versionInfo",
         "language" : "undefined",
-        "value" : "2026-10-15",
+        "value" : "0.1.0",
         "type" : "label"
       } ],
       "bibliographicCitation" : [ {
@@ -91,12 +97,6 @@
         "identifier" : "preferredNamespaceUri",
         "language" : "undefined",
         "value" : "http://w3id.org/circularfactory/ReprocessingSystem#",
-        "type" : "label"
-      } ],
-      "versionInfo" : [ {
-        "identifier" : "versionInfo",
-        "language" : "undefined",
-        "value" : "0.1.0",
         "type" : "label"
       } ],
       "title" : [ {
@@ -343,19 +343,19 @@
     "id" : "305",
     "type" : "owl:Class"
   }, {
-    "id" : "307",
+    "id" : "182",
     "type" : "owl:Class"
   }, {
-    "id" : "182",
+    "id" : "307",
     "type" : "owl:Class"
   }, {
     "id" : "129",
     "type" : "owl:Class"
   }, {
-    "id" : "127",
+    "id" : "36",
     "type" : "owl:Class"
   }, {
-    "id" : "36",
+    "id" : "127",
     "type" : "owl:Class"
   }, {
     "id" : "318",
@@ -1232,16 +1232,6 @@
         "en" : "Acoustic Emission Amplitude"
       }
     }, {
-      "iri" : "http://w3id.org/circularfactory/ReprocessingSystem#MeltPoolTemperature",
-      "baseIri" : "http://w3id.org/circularfactory/ReprocessingSystem",
-      "comment" : {
-        "en" : "The temperature of the interaction zone as measured by two-colour pyrometry."
-      },
-      "labels" : {
-        "IRI-based" : "MeltPoolTemperature",
-        "en" : "Melt Pool Temperature"
-      }
-    }, {
       "iri" : "http://w3id.org/circularfactory/ReprocessingSystem#MeltPoolWidth",
       "baseIri" : "http://w3id.org/circularfactory/ReprocessingSystem",
       "comment" : {
@@ -1250,6 +1240,16 @@
       "labels" : {
         "IRI-based" : "MeltPoolWidth",
         "en" : "Melt Pool Width"
+      }
+    }, {
+      "iri" : "http://w3id.org/circularfactory/ReprocessingSystem#MeltPoolTemperature",
+      "baseIri" : "http://w3id.org/circularfactory/ReprocessingSystem",
+      "comment" : {
+        "en" : "The temperature of the interaction zone as measured by two-colour pyrometry."
+      },
+      "labels" : {
+        "IRI-based" : "MeltPoolTemperature",
+        "en" : "Melt Pool Temperature"
       }
     } ],
     "comment" : {
@@ -1413,37 +1413,7 @@
       "example" : [ {
         "identifier" : "example",
         "language" : "en",
-        "value" : "Establishing a station for environmental monitoring.",
-        "type" : "label"
-      }, {
-        "identifier" : "example",
-        "language" : "en",
-        "value" : "Taking a diamond-drill core from a rock outcrop.",
-        "type" : "label"
-      }, {
-        "identifier" : "example",
-        "language" : "en",
-        "value" : "Drawing blood from a patient.",
-        "type" : "label"
-      }, {
-        "identifier" : "example",
-        "language" : "en",
-        "value" : "Crushing a rock sample in a ball mill.",
-        "type" : "label"
-      }, {
-        "identifier" : "example",
-        "language" : "en",
-        "value" : "Digging a pit through a soil sequence.",
-        "type" : "label"
-      }, {
-        "identifier" : "example",
-        "language" : "en",
-        "value" : "Registering an image of the landscape.",
-        "type" : "label"
-      }, {
-        "identifier" : "example",
-        "language" : "en",
-        "value" : "Dividing a field site into quadrants.",
+        "value" : "Drilling an observation well.",
         "type" : "label"
       }, {
         "identifier" : "example",
@@ -1453,17 +1423,47 @@
       }, {
         "identifier" : "example",
         "language" : "en",
-        "value" : "Selecting a subset of a population.",
-        "type" : "label"
-      }, {
-        "identifier" : "example",
-        "language" : "en",
-        "value" : "Drilling an observation well.",
+        "value" : "Taking a diamond-drill core from a rock outcrop.",
         "type" : "label"
       }, {
         "identifier" : "example",
         "language" : "en",
         "value" : "Splitting a piece of drill-core to create two new samples.",
+        "type" : "label"
+      }, {
+        "identifier" : "example",
+        "language" : "en",
+        "value" : "Drawing blood from a patient.",
+        "type" : "label"
+      }, {
+        "identifier" : "example",
+        "language" : "en",
+        "value" : "Registering an image of the landscape.",
+        "type" : "label"
+      }, {
+        "identifier" : "example",
+        "language" : "en",
+        "value" : "Digging a pit through a soil sequence.",
+        "type" : "label"
+      }, {
+        "identifier" : "example",
+        "language" : "en",
+        "value" : "Dividing a field site into quadrants.",
+        "type" : "label"
+      }, {
+        "identifier" : "example",
+        "language" : "en",
+        "value" : "Crushing a rock sample in a ball mill.",
+        "type" : "label"
+      }, {
+        "identifier" : "example",
+        "language" : "en",
+        "value" : "Selecting a subset of a population.",
+        "type" : "label"
+      }, {
+        "identifier" : "example",
+        "language" : "en",
+        "value" : "Establishing a station for environmental monitoring.",
         "type" : "label"
       } ]
     },
@@ -2253,19 +2253,6 @@
     "attributes" : [ "external" ],
     "id" : "305"
   }, {
-    "iri" : "http://w3id.org/circularfactory/ReprocessingSystem#LaserLineScanProfile",
-    "baseIri" : "http://w3id.org/circularfactory/ReprocessingSystem",
-    "instances" : 0,
-    "label" : {
-      "IRI-based" : "LaserLineScanProfile",
-      "en" : "Laser Line Scan Profile"
-    },
-    "comment" : {
-      "en" : "A set of surface profiles recorded by a laser line scanner."
-    },
-    "id" : "307",
-    "superClasses" : [ "25" ]
-  }, {
     "iri" : "http://w3id.org/circularfactory/ReprocessingSystem#MultisensoryProcessMonitoringProcess",
     "baseIri" : "http://w3id.org/circularfactory/ReprocessingSystem",
     "instances" : 0,
@@ -2280,6 +2267,19 @@
     "id" : "182",
     "superClasses" : [ "249" ]
   }, {
+    "iri" : "http://w3id.org/circularfactory/ReprocessingSystem#LaserLineScanProfile",
+    "baseIri" : "http://w3id.org/circularfactory/ReprocessingSystem",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "LaserLineScanProfile",
+      "en" : "Laser Line Scan Profile"
+    },
+    "comment" : {
+      "en" : "A set of surface profiles recorded by a laser line scanner."
+    },
+    "id" : "307",
+    "superClasses" : [ "25" ]
+  }, {
     "iri" : "http://w3id.org/circularfactory/ReprocessingSystem#ProcessParameterSetting",
     "baseIri" : "http://w3id.org/circularfactory/ReprocessingSystem",
     "instances" : 0,
@@ -2293,19 +2293,6 @@
     "id" : "129",
     "superClasses" : [ "128" ]
   }, {
-    "iri" : "http://w3id.org/circularfactory/ReprocessingSystem#PowderCausticAnalysisSystem",
-    "baseIri" : "http://w3id.org/circularfactory/ReprocessingSystem",
-    "instances" : 0,
-    "label" : {
-      "IRI-based" : "PowderCausticAnalysisSystem",
-      "en" : "Powder Caustic Analysis System"
-    },
-    "comment" : {
-      "en" : "A light-section system (e.g. ponticon PowderSpy) that images cross-sections of the powder stream to characterise the powder caustic and the nozzle condition."
-    },
-    "id" : "127",
-    "superClasses" : [ "18" ]
-  }, {
     "iri" : "http://w3id.org/circularfactory/ReprocessingSystem#MetalPowderFeedstock",
     "baseIri" : "http://w3id.org/circularfactory/ReprocessingSystem",
     "instances" : 0,
@@ -2318,6 +2305,19 @@
     },
     "id" : "36",
     "superClasses" : [ "21", "37", "34" ]
+  }, {
+    "iri" : "http://w3id.org/circularfactory/ReprocessingSystem#PowderCausticAnalysisSystem",
+    "baseIri" : "http://w3id.org/circularfactory/ReprocessingSystem",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "PowderCausticAnalysisSystem",
+      "en" : "Powder Caustic Analysis System"
+    },
+    "comment" : {
+      "en" : "A light-section system (e.g. ponticon PowderSpy) that images cross-sections of the powder stream to characterise the powder caustic and the nozzle condition."
+    },
+    "id" : "127",
+    "superClasses" : [ "18" ]
   }, {
     "iri" : "http://www.w3.org/2000/01/rdf-schema#Literal",
     "id" : "318",
@@ -2545,7 +2545,7 @@
     },
     "subClasses" : [ "64", "261", "169" ],
     "comment" : {
-      "en" : "It is not recommended that the type ActivityInfluence be asserted without also asserting one of its more specific subclasses."
+      "en" : "ActivityInfluence provides additional descriptions of an Activity's binary influence upon any other kind of resource. Instances of ActivityInfluence use the prov:activity property to cite the influencing Activity."
     },
     "attributes" : [ "external" ],
     "id" : "96",
@@ -2693,16 +2693,6 @@
         "en" : "Processing Speed"
       }
     }, {
-      "iri" : "http://w3id.org/circularfactory/ReprocessingSystem#ShieldingGasFlowRate",
-      "baseIri" : "http://w3id.org/circularfactory/ReprocessingSystem",
-      "comment" : {
-        "en" : "The volume flow rate of the inert gas shielding the interaction zone."
-      },
-      "labels" : {
-        "IRI-based" : "ShieldingGasFlowRate",
-        "en" : "Shielding Gas Flow Rate"
-      }
-    }, {
       "iri" : "http://w3id.org/circularfactory/ReprocessingSystem#TrackOffset",
       "baseIri" : "http://w3id.org/circularfactory/ReprocessingSystem",
       "comment" : {
@@ -2711,6 +2701,16 @@
       "labels" : {
         "IRI-based" : "TrackOffset",
         "en" : "Track Offset"
+      }
+    }, {
+      "iri" : "http://w3id.org/circularfactory/ReprocessingSystem#ShieldingGasFlowRate",
+      "baseIri" : "http://w3id.org/circularfactory/ReprocessingSystem",
+      "comment" : {
+        "en" : "The volume flow rate of the inert gas shielding the interaction zone."
+      },
+      "labels" : {
+        "IRI-based" : "ShieldingGasFlowRate",
+        "en" : "Shielding Gas Flow Rate"
       }
     }, {
       "iri" : "http://w3id.org/circularfactory/ReprocessingSystem#CarrierGasFlowRate",
@@ -2937,17 +2937,17 @@
         "value" : "expanded",
         "type" : "label"
       } ],
-      "seeAlso" : [ {
-        "identifier" : "seeAlso",
-        "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov#atLocation",
-        "type" : "iri"
-      } ],
       "n" : [ {
         "identifier" : "n",
         "language" : "undefined",
         "value" : "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-attribute",
         "type" : "label"
+      } ],
+      "seeAlso" : [ {
+        "identifier" : "seeAlso",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov#atLocation",
+        "type" : "iri"
       } ]
     },
     "label" : {
@@ -3587,7 +3587,7 @@
     },
     "subClasses" : [ "99", "102", "75" ],
     "comment" : {
-      "en" : "It is not recommended that the type AgentInfluence be asserted without also asserting one of its more specific subclasses."
+      "en" : "AgentInfluence provides additional descriptions of an Agent's binary influence upon any other kind of resource. Instances of AgentInfluence use the prov:agent property to cite the influencing Agent."
     },
     "attributes" : [ "external" ],
     "id" : "100",
@@ -3628,7 +3628,7 @@
     },
     "subClasses" : [ "105", "5", "80", "83" ],
     "comment" : {
-      "en" : "It is not recommended that the type EntityInfluence be asserted without also asserting one of its more specific subclasses."
+      "en" : "EntityInfluence provides additional descriptions of an Entity's binary influence upon any other kind of resource. Instances of EntityInfluence use the prov:entity property to cite the influencing Entity."
     },
     "attributes" : [ "external" ],
     "id" : "81",
@@ -3792,12 +3792,12 @@
       "example" : [ {
         "identifier" : "example",
         "language" : "en",
-        "value" : "A statistical sample is often designed to be characteristic of an entire population, so that observations can be made regarding the sample that provide a good estimate of the properties of the population.",
+        "value" : "A 'station' is essentially an identifiable locality where a sensor system or Procedure may be deployed and an observation made. In the context of the observation model, it connotes the 'world in the vicinity of the station', so the observed properties relate to the physical medium at the station, and not to any physical artifact such as a mooring, buoy, benchmark, monument, well, etc.",
         "type" : "label"
       }, {
         "identifier" : "example",
         "language" : "en",
-        "value" : "A 'station' is essentially an identifiable locality where a sensor system or Procedure may be deployed and an observation made. In the context of the observation model, it connotes the 'world in the vicinity of the station', so the observed properties relate to the physical medium at the station, and not to any physical artifact such as a mooring, buoy, benchmark, monument, well, etc.",
+        "value" : "A statistical sample is often designed to be characteristic of an entire population, so that observations can be made regarding the sample that provide a good estimate of the properties of the population.",
         "type" : "label"
       } ]
     },
@@ -3806,7 +3806,7 @@
       "en" : "Sample"
     },
     "comment" : {
-      "en" : "Samples are artifacts of an observational strategy, and have no significant function outside of their role in the observation process. The characteristics of the samples themselves are of little interest, except perhaps to the manager of a sampling campaign.\n\nA Sample is intended to sample some FatureOfInterest, so there is an expectation of at least one isSampleOf property. However, in some cases the identity, and even the exact type, of the sampled feature may not be known when observations are made using the sampling features."
+      "en" : "A Sample is the result from an act of Sampling."
     },
     "attributes" : [ "external" ],
     "id" : "392"
@@ -4998,10 +4998,10 @@
     "id" : "327",
     "type" : "owl:objectProperty"
   }, {
-    "id" : "114",
+    "id" : "407",
     "type" : "owl:objectProperty"
   }, {
-    "id" : "407",
+    "id" : "114",
     "type" : "owl:objectProperty"
   }, {
     "id" : "408",
@@ -5160,17 +5160,17 @@
         "value" : "http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#prov-dm-constraints-fig",
         "type" : "label"
       } ],
-      "n" : [ {
-        "identifier" : "n",
-        "language" : "undefined",
-        "value" : "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-specialization",
-        "type" : "label"
-      } ],
       "seeAlso" : [ {
         "identifier" : "seeAlso",
         "language" : "undefined",
         "value" : "http://www.w3.org/ns/prov#alternateOf",
         "type" : "iri"
+      } ],
+      "n" : [ {
+        "identifier" : "n",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-specialization",
+        "type" : "label"
       } ]
     },
     "label" : {
@@ -5186,11 +5186,16 @@
     "baseIri" : "http://www.w3.org/ns/prov",
     "range" : "29",
     "annotations" : {
-      "sharesDefinitionWith" : [ {
-        "identifier" : "sharesDefinitionWith",
-        "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov#Location",
-        "type" : "iri"
+      "editorialNote" : [ {
+        "identifier" : "editorialNote",
+        "language" : "en",
+        "value" : "This property is not functional because the many values could be at a variety of granularies (In this building, in this room, in that chair).",
+        "type" : "label"
+      }, {
+        "identifier" : "editorialNote",
+        "language" : "en",
+        "value" : "The naming of prov:atLocation parallels prov:atTime, and is not named prov:hadLocation to avoid conflicting with the convention that prov:had* properties are used on prov:Influence classes.",
+        "type" : "label"
       } ],
       "inverse" : [ {
         "identifier" : "inverse",
@@ -5198,16 +5203,11 @@
         "value" : "locationOf",
         "type" : "label"
       } ],
-      "editorialNote" : [ {
-        "identifier" : "editorialNote",
-        "language" : "en",
-        "value" : "The naming of prov:atLocation parallels prov:atTime, and is not named prov:hadLocation to avoid conflicting with the convention that prov:had* properties are used on prov:Influence classes.",
-        "type" : "label"
-      }, {
-        "identifier" : "editorialNote",
-        "language" : "en",
-        "value" : "This property is not functional because the many values could be at a variety of granularies (In this building, in this room, in that chair).",
-        "type" : "label"
+      "sharesDefinitionWith" : [ {
+        "identifier" : "sharesDefinitionWith",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov#Location",
+        "type" : "iri"
       } ],
       "isDefinedBy" : [ {
         "identifier" : "isDefinedBy",
@@ -5337,24 +5337,24 @@
     "comment" : {
       "en" : "The time at which an activity ended. See also prov:startedAtTime."
     },
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "60"
   }, {
     "iri" : "http://www.w3.org/ns/prov#qualifiedCommunication",
     "baseIri" : "http://www.w3.org/ns/prov",
     "range" : "64",
     "annotations" : {
-      "sharesDefinitionWith" : [ {
-        "identifier" : "sharesDefinitionWith",
-        "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov#Communication",
-        "type" : "iri"
-      } ],
       "inverse" : [ {
         "identifier" : "inverse",
         "language" : "undefined",
         "value" : "qualifiedCommunicationOf",
         "type" : "label"
+      } ],
+      "sharesDefinitionWith" : [ {
+        "identifier" : "sharesDefinitionWith",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov#Communication",
+        "type" : "iri"
       } ],
       "component" : [ {
         "identifier" : "component",
@@ -5423,17 +5423,17 @@
       }, {
         "identifier" : "domainIncludes",
         "language" : "undefined",
+        "value" : "http://www.w3.org/ns/sosa/Actuator",
+        "type" : "iri"
+      }, {
+        "identifier" : "domainIncludes",
+        "language" : "undefined",
         "value" : "http://www.w3.org/ns/sosa/Platform",
         "type" : "iri"
       }, {
         "identifier" : "domainIncludes",
         "language" : "undefined",
         "value" : "http://www.w3.org/ns/sosa/Sampler",
-        "type" : "iri"
-      }, {
-        "identifier" : "domainIncludes",
-        "language" : "undefined",
-        "value" : "http://www.w3.org/ns/sosa/Actuator",
         "type" : "iri"
       } ]
     },
@@ -5567,6 +5567,11 @@
       "unqualifiedForm" : [ {
         "identifier" : "unqualifiedForm",
         "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov#invalidatedAtTime",
+        "type" : "iri"
+      }, {
+        "identifier" : "unqualifiedForm",
+        "language" : "undefined",
         "value" : "http://www.w3.org/ns/prov#startedAtTime",
         "type" : "iri"
       }, {
@@ -5578,11 +5583,6 @@
         "identifier" : "unqualifiedForm",
         "language" : "undefined",
         "value" : "http://www.w3.org/ns/prov#generatedAtTime",
-        "type" : "iri"
-      }, {
-        "identifier" : "unqualifiedForm",
-        "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov#invalidatedAtTime",
         "type" : "iri"
       } ],
       "category" : [ {
@@ -5600,7 +5600,7 @@
     "comment" : {
       "en" : "The time at which an InstantaneousEvent occurred, in the form of xsd:dateTime."
     },
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "90"
   }, {
     "iri" : "http://www.w3.org/ns/prov#wasInvalidatedBy",
@@ -5705,6 +5705,12 @@
         "value" : "http://www.w3.org/ns/sosa/FeatureOfInterest",
         "type" : "iri"
       } ],
+      "example" : [ {
+        "identifier" : "example",
+        "language" : "en",
+        "value" : "For example, in an Observation of the weight of a person, the FeatureOfInterest is the person and the property is its weight.",
+        "type" : "label"
+      } ],
       "domainIncludes" : [ {
         "identifier" : "domainIncludes",
         "language" : "undefined",
@@ -5720,12 +5726,6 @@
         "language" : "undefined",
         "value" : "http://www.w3.org/ns/sosa/Actuation",
         "type" : "iri"
-      } ],
-      "example" : [ {
-        "identifier" : "example",
-        "language" : "en",
-        "value" : "For example, in an Observation of the weight of a person, the FeatureOfInterest is the person and the property is its weight.",
-        "type" : "label"
       } ]
     },
     "label" : {
@@ -6039,17 +6039,17 @@
       "domainIncludes" : [ {
         "identifier" : "domainIncludes",
         "language" : "undefined",
+        "value" : "http://www.w3.org/ns/sosa/Observation",
+        "type" : "iri"
+      }, {
+        "identifier" : "domainIncludes",
+        "language" : "undefined",
         "value" : "http://www.w3.org/ns/sosa/Actuation",
         "type" : "iri"
       }, {
         "identifier" : "domainIncludes",
         "language" : "undefined",
         "value" : "http://www.w3.org/ns/sosa/Sampling",
-        "type" : "iri"
-      }, {
-        "identifier" : "domainIncludes",
-        "language" : "undefined",
-        "value" : "http://www.w3.org/ns/sosa/Observation",
         "type" : "iri"
       } ]
     },
@@ -6100,7 +6100,7 @@
       "IRI-based" : "implementsProcess"
     },
     "domain" : "177",
-    "attributes" : [ "external", "object", "allValues" ],
+    "attributes" : [ "external", "allValues", "object" ],
     "id" : "176"
   }, {
     "iri" : "http://w3id.org/circularfactory/ReprocessingSystem#hasStepOrder",
@@ -6114,7 +6114,7 @@
     "comment" : {
       "en" : "The position of a process run within its reprocessing operation. Replaces the middleware term 'stepOrder'."
     },
-    "attributes" : [ "datatype", "functional" ],
+    "attributes" : [ "functional", "datatype" ],
     "id" : "179"
   }, {
     "iri" : "http://www.w3.org/ns/prov#qualifiedDerivation",
@@ -6243,7 +6243,7 @@
       "IRI-based" : "enablesProcess"
     },
     "domain" : "59",
-    "attributes" : [ "external", "object", "allValues" ],
+    "attributes" : [ "external", "allValues", "object" ],
     "id" : "189"
   }, {
     "iri" : "http://w3id.org/circularfactory/Core#enablesProcess",
@@ -6253,24 +6253,24 @@
       "IRI-based" : "enablesProcess"
     },
     "domain" : "57",
-    "attributes" : [ "external", "object", "allValues" ],
+    "attributes" : [ "external", "allValues", "object" ],
     "id" : "190"
   }, {
     "iri" : "http://www.w3.org/ns/prov#qualifiedEnd",
     "baseIri" : "http://www.w3.org/ns/prov",
     "range" : "80",
     "annotations" : {
-      "inverse" : [ {
-        "identifier" : "inverse",
-        "language" : "undefined",
-        "value" : "qualifiedEndOf",
-        "type" : "label"
-      } ],
       "sharesDefinitionWith" : [ {
         "identifier" : "sharesDefinitionWith",
         "language" : "undefined",
         "value" : "http://www.w3.org/ns/prov#End",
         "type" : "iri"
+      } ],
+      "inverse" : [ {
+        "identifier" : "inverse",
+        "language" : "undefined",
+        "value" : "qualifiedEndOf",
+        "type" : "label"
       } ],
       "component" : [ {
         "identifier" : "component",
@@ -6388,7 +6388,7 @@
       "IRI-based" : "implementsProcess"
     },
     "domain" : "199",
-    "attributes" : [ "external", "object", "allValues" ],
+    "attributes" : [ "external", "allValues", "object" ],
     "id" : "198"
   }, {
     "range" : "125",
@@ -6478,12 +6478,12 @@
       "qualifiedForm" : [ {
         "identifier" : "qualifiedForm",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov#Revision",
+        "value" : "http://www.w3.org/ns/prov#qualifiedRevision",
         "type" : "iri"
       }, {
         "identifier" : "qualifiedForm",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov#qualifiedRevision",
+        "value" : "http://www.w3.org/ns/prov#Revision",
         "type" : "iri"
       } ]
     },
@@ -6518,7 +6518,7 @@
     "comment" : {
       "en" : "The upper bound of the prediction interval of a model-based prediction, in the unit of the quantity value."
     },
-    "attributes" : [ "datatype", "functional" ],
+    "attributes" : [ "functional", "datatype" ],
     "id" : "208"
   }, {
     "range" : "127",
@@ -6555,7 +6555,7 @@
     "comment" : {
       "en" : "The coverage factor k used to obtain an expanded uncertainty from the standard uncertainty (qudt:standardUncertainty) according to the GUM."
     },
-    "attributes" : [ "datatype", "functional" ],
+    "attributes" : [ "functional", "datatype" ],
     "id" : "214"
   }, {
     "range" : "125",
@@ -6597,17 +6597,17 @@
     "baseIri" : "http://www.w3.org/ns/prov",
     "range" : "99",
     "annotations" : {
-      "sharesDefinitionWith" : [ {
-        "identifier" : "sharesDefinitionWith",
-        "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov#Attribution",
-        "type" : "iri"
-      } ],
       "inverse" : [ {
         "identifier" : "inverse",
         "language" : "undefined",
         "value" : "qualifiedAttributionOf",
         "type" : "label"
+      } ],
+      "sharesDefinitionWith" : [ {
+        "identifier" : "sharesDefinitionWith",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov#Attribution",
+        "type" : "iri"
       } ],
       "component" : [ {
         "identifier" : "component",
@@ -6653,7 +6653,7 @@
       "IRI-based" : "standardUncertainty"
     },
     "domain" : "67",
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "226"
   }, {
     "iri" : "http://w3id.org/circularfactory/ReprocessingSystem#hasCoefficientOfDetermination",
@@ -6667,7 +6667,7 @@
     "comment" : {
       "en" : "The coefficient of determination R² of a data-driven process model on its training data."
     },
-    "attributes" : [ "datatype", "functional" ],
+    "attributes" : [ "functional", "datatype" ],
     "id" : "230"
   }, {
     "range" : "81",
@@ -6727,7 +6727,7 @@
     "comment" : {
       "en" : "Relation linking an Actuation to the Actuator that made that Actuation."
     },
-    "attributes" : [ "external", "object", "allValues" ],
+    "attributes" : [ "external", "allValues", "object" ],
     "id" : "236"
   }, {
     "iri" : "http://www.w3.org/ns/sosa/madeBySensor",
@@ -6768,7 +6768,7 @@
     "comment" : {
       "en" : "Relation between an Observation and the Sensor which made the Observation."
     },
-    "attributes" : [ "external", "object", "allValues" ],
+    "attributes" : [ "external", "allValues", "object" ],
     "id" : "237"
   }, {
     "iri" : "http://w3id.org/circularfactory/ReprocessingSystem#reprocessesComponent",
@@ -6783,7 +6783,7 @@
     "comment" : {
       "en" : "Relates a reprocessing operation to the component it reprocesses. The component identity is managed by production control. The range is cfc:Workpiece; the middleware draft used cfc:Resource, which is disjoint with cfc:Workpiece in Core 0.9.0."
     },
-    "attributes" : [ "object", "someValues" ],
+    "attributes" : [ "someValues", "object" ],
     "id" : "240"
   }, {
     "iri" : "http://www.w3.org/ns/sosa/actsOnProperty",
@@ -6830,7 +6830,7 @@
     "comment" : {
       "en" : "Relation between an Actuation and the property of a FeatureOfInterest it is acting upon."
     },
-    "attributes" : [ "external", "object", "allValues" ],
+    "attributes" : [ "external", "allValues", "object" ],
     "id" : "242"
   }, {
     "iri" : "http://w3id.org/circularfactory/ReprocessingSystem#hasPowderBatchIdentifier",
@@ -6844,7 +6844,7 @@
     "comment" : {
       "en" : "The batch or lot number of a powder feedstock."
     },
-    "attributes" : [ "datatype", "functional" ],
+    "attributes" : [ "functional", "datatype" ],
     "id" : "244"
   }, {
     "iri" : "http://w3id.org/circularfactory/Core#enablesProcess",
@@ -6854,7 +6854,7 @@
       "IRI-based" : "enablesProcess"
     },
     "domain" : "31",
-    "attributes" : [ "external", "object", "allValues" ],
+    "attributes" : [ "external", "allValues", "object" ],
     "id" : "246"
   }, {
     "iri" : "http://w3id.org/circularfactory/Core#implementsProcess",
@@ -6864,7 +6864,7 @@
       "IRI-based" : "implementsProcess"
     },
     "domain" : "195",
-    "attributes" : [ "external", "object", "allValues" ],
+    "attributes" : [ "external", "allValues", "object" ],
     "id" : "248"
   }, {
     "iri" : "http://www.w3.org/ns/sosa/isSampleOf",
@@ -6960,7 +6960,7 @@
     "comment" : {
       "en" : "Relation between an Observation and the Sensor which made the Observation."
     },
-    "attributes" : [ "external", "object", "allValues" ],
+    "attributes" : [ "external", "allValues", "object" ],
     "id" : "254"
   }, {
     "range" : "117",
@@ -6980,7 +6980,7 @@
       "IRI-based" : "enablesProcess"
     },
     "domain" : "55",
-    "attributes" : [ "external", "object", "allValues" ],
+    "attributes" : [ "external", "allValues", "object" ],
     "id" : "258"
   }, {
     "iri" : "http://w3id.org/circularfactory/Core#enablesProcess",
@@ -6990,7 +6990,7 @@
       "IRI-based" : "enablesProcess"
     },
     "domain" : "53",
-    "attributes" : [ "external", "object", "allValues" ],
+    "attributes" : [ "external", "allValues", "object" ],
     "id" : "259"
   }, {
     "iri" : "http://www.w3.org/ns/prov#hadGeneration",
@@ -7107,7 +7107,7 @@
     "comment" : {
       "en" : "The time at which an activity started. See also prov:endedAtTime."
     },
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "266"
   }, {
     "iri" : "http://www.w3.org/ns/prov#wasQuotedFrom",
@@ -7219,17 +7219,17 @@
     "baseIri" : "http://www.w3.org/ns/prov",
     "range" : "105",
     "annotations" : {
-      "inverse" : [ {
-        "identifier" : "inverse",
-        "language" : "undefined",
-        "value" : "wasUsedInDerivation",
-        "type" : "label"
-      } ],
       "sharesDefinitionWith" : [ {
         "identifier" : "sharesDefinitionWith",
         "language" : "undefined",
         "value" : "http://www.w3.org/ns/prov#Usage",
         "type" : "iri"
+      } ],
+      "inverse" : [ {
+        "identifier" : "inverse",
+        "language" : "undefined",
+        "value" : "wasUsedInDerivation",
+        "type" : "label"
       } ],
       "component" : [ {
         "identifier" : "component",
@@ -7265,16 +7265,16 @@
     "baseIri" : "http://www.w3.org/ns/prov",
     "range" : "39",
     "annotations" : {
-      "editorialNote" : [ {
-        "identifier" : "editorialNote",
-        "language" : "en",
-        "value" : "This property behaves in spirit like rdf:object; it references the object of a prov:wasInfluencedBy triple.",
-        "type" : "label"
-      } ],
       "inverse" : [ {
         "identifier" : "inverse",
         "language" : "undefined",
         "value" : "agentOfInfluence",
+        "type" : "label"
+      } ],
+      "editorialNote" : [ {
+        "identifier" : "editorialNote",
+        "language" : "en",
+        "value" : "This property behaves in spirit like rdf:object; it references the object of a prov:wasInfluencedBy triple.",
         "type" : "label"
       } ],
       "isDefinedBy" : [ {
@@ -7428,17 +7428,17 @@
         "value" : "http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#prov-dm-constraints-fig",
         "type" : "label"
       } ],
-      "n" : [ {
-        "identifier" : "n",
-        "language" : "undefined",
-        "value" : "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-alternate",
-        "type" : "label"
-      } ],
       "seeAlso" : [ {
         "identifier" : "seeAlso",
         "language" : "undefined",
         "value" : "http://www.w3.org/ns/prov#specializationOf",
         "type" : "iri"
+      } ],
+      "n" : [ {
+        "identifier" : "n",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-alternate",
+        "type" : "label"
       } ]
     },
     "label" : {
@@ -7652,7 +7652,7 @@
     "comment" : {
       "en" : "The cross-validated coefficient of determination (Q² or R²pred) of a data-driven process model."
     },
-    "attributes" : [ "datatype", "functional" ],
+    "attributes" : [ "functional", "datatype" ],
     "id" : "308"
   }, {
     "iri" : "http://w3id.org/circularfactory/ReprocessingSystem#isComputedFromMonitoringDataset",
@@ -7709,7 +7709,7 @@
       "domainIncludes" : [ {
         "identifier" : "domainIncludes",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/sosa/Observation",
+        "value" : "http://www.w3.org/ns/sosa/Actuation",
         "type" : "iri"
       }, {
         "identifier" : "domainIncludes",
@@ -7719,7 +7719,7 @@
       }, {
         "identifier" : "domainIncludes",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/sosa/Actuation",
+        "value" : "http://www.w3.org/ns/sosa/Observation",
         "type" : "iri"
       } ]
     },
@@ -7731,7 +7731,7 @@
     "comment" : {
       "en" : "The result time is the instant of time when the Observation, Actuation or Sampling activity was completed."
     },
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "313"
   }, {
     "range" : "73",
@@ -7760,7 +7760,7 @@
     "comment" : {
       "en" : "The position of a deposited layer in the build-up sequence, starting with 1."
     },
-    "attributes" : [ "datatype", "functional" ],
+    "attributes" : [ "functional", "datatype" ],
     "id" : "323"
   }, {
     "iri" : "http://www.w3.org/ns/sosa/madeObservation",
@@ -7807,17 +7807,17 @@
     "baseIri" : "http://www.w3.org/ns/prov",
     "range" : "97",
     "annotations" : {
-      "sharesDefinitionWith" : [ {
-        "identifier" : "sharesDefinitionWith",
-        "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov#Influence",
-        "type" : "iri"
-      } ],
       "inverse" : [ {
         "identifier" : "inverse",
         "language" : "undefined",
         "value" : "qualifiedInfluenceOf",
         "type" : "label"
+      } ],
+      "sharesDefinitionWith" : [ {
+        "identifier" : "sharesDefinitionWith",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov#Influence",
+        "type" : "iri"
       } ],
       "component" : [ {
         "identifier" : "component",
@@ -7944,17 +7944,17 @@
       "rangeIncludes" : [ {
         "identifier" : "rangeIncludes",
         "language" : "undefined",
+        "value" : "http://www.w3.org/ns/sosa/Actuation",
+        "type" : "iri"
+      }, {
+        "identifier" : "rangeIncludes",
+        "language" : "undefined",
         "value" : "http://www.w3.org/ns/sosa/Observation",
         "type" : "iri"
       }, {
         "identifier" : "rangeIncludes",
         "language" : "undefined",
         "value" : "http://www.w3.org/ns/sosa/Sampling",
-        "type" : "iri"
-      }, {
-        "identifier" : "rangeIncludes",
-        "language" : "undefined",
-        "value" : "http://www.w3.org/ns/sosa/Actuation",
         "type" : "iri"
       } ],
       "domainIncludes" : [ {
@@ -8052,7 +8052,7 @@
     "comment" : {
       "en" : "The time at which an entity was completely created and is available for use."
     },
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "336"
   }, {
     "range" : "309",
@@ -8121,7 +8121,7 @@
       "undefined" : "value"
     },
     "domain" : "21",
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "342"
   }, {
     "iri" : "http://www.w3.org/ns/prov#invalidated",
@@ -8129,16 +8129,16 @@
     "baseIri" : "http://www.w3.org/ns/prov",
     "range" : "21",
     "annotations" : {
-      "editorialNote" : [ {
-        "identifier" : "editorialNote",
-        "language" : "en",
-        "value" : "prov:invalidated is one of few inverse property defined, to allow Activity-oriented assertions in addition to Entity-oriented assertions.",
-        "type" : "label"
-      } ],
       "inverse" : [ {
         "identifier" : "inverse",
         "language" : "undefined",
         "value" : "wasInvalidatedBy",
+        "type" : "label"
+      } ],
+      "editorialNote" : [ {
+        "identifier" : "editorialNote",
+        "language" : "en",
+        "value" : "prov:invalidated is one of few inverse property defined, to allow Activity-oriented assertions in addition to Entity-oriented assertions.",
         "type" : "label"
       } ],
       "sharesDefinitionWith" : [ {
@@ -8249,6 +8249,11 @@
       "rangeIncludes" : [ {
         "identifier" : "rangeIncludes",
         "language" : "undefined",
+        "value" : "http://www.w3.org/ns/sosa/Observation",
+        "type" : "iri"
+      }, {
+        "identifier" : "rangeIncludes",
+        "language" : "undefined",
         "value" : "http://www.w3.org/ns/sosa/Actuation",
         "type" : "iri"
       }, {
@@ -8256,21 +8261,16 @@
         "language" : "undefined",
         "value" : "http://www.w3.org/ns/sosa/Sampling",
         "type" : "iri"
-      }, {
-        "identifier" : "rangeIncludes",
-        "language" : "undefined",
-        "value" : "http://www.w3.org/ns/sosa/Observation",
-        "type" : "iri"
       } ],
       "domainIncludes" : [ {
         "identifier" : "domainIncludes",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/sosa/Result",
+        "value" : "http://www.w3.org/ns/sosa/Sample",
         "type" : "iri"
       }, {
         "identifier" : "domainIncludes",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/sosa/Sample",
+        "value" : "http://www.w3.org/ns/sosa/Result",
         "type" : "iri"
       } ]
     },
@@ -8322,12 +8322,12 @@
       "qualifiedForm" : [ {
         "identifier" : "qualifiedForm",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov#Derivation",
+        "value" : "http://www.w3.org/ns/prov#qualifiedDerivation",
         "type" : "iri"
       }, {
         "identifier" : "qualifiedForm",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov#qualifiedDerivation",
+        "value" : "http://www.w3.org/ns/prov#Derivation",
         "type" : "iri"
       } ]
     },
@@ -8362,17 +8362,17 @@
     "baseIri" : "http://www.w3.org/ns/prov",
     "range" : "83",
     "annotations" : {
-      "inverse" : [ {
-        "identifier" : "inverse",
-        "language" : "undefined",
-        "value" : "qualifiedStartOf",
-        "type" : "label"
-      } ],
       "sharesDefinitionWith" : [ {
         "identifier" : "sharesDefinitionWith",
         "language" : "undefined",
         "value" : "http://www.w3.org/ns/prov#Start",
         "type" : "iri"
+      } ],
+      "inverse" : [ {
+        "identifier" : "inverse",
+        "language" : "undefined",
+        "value" : "qualifiedStartOf",
+        "type" : "label"
       } ],
       "component" : [ {
         "identifier" : "component",
@@ -8415,17 +8415,17 @@
     "baseIri" : "http://www.w3.org/ns/prov",
     "range" : "4",
     "annotations" : {
-      "inverse" : [ {
-        "identifier" : "inverse",
-        "language" : "undefined",
-        "value" : "qualifiedQuotationOf",
-        "type" : "label"
-      } ],
       "sharesDefinitionWith" : [ {
         "identifier" : "sharesDefinitionWith",
         "language" : "undefined",
         "value" : "http://www.w3.org/ns/prov#Quotation",
         "type" : "iri"
+      } ],
+      "inverse" : [ {
+        "identifier" : "inverse",
+        "language" : "undefined",
+        "value" : "qualifiedQuotationOf",
+        "type" : "label"
       } ],
       "component" : [ {
         "identifier" : "component",
@@ -8484,11 +8484,6 @@
       "rangeIncludes" : [ {
         "identifier" : "rangeIncludes",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/sosa/Platform",
-        "type" : "iri"
-      }, {
-        "identifier" : "rangeIncludes",
-        "language" : "undefined",
         "value" : "http://www.w3.org/ns/sosa/Sampler",
         "type" : "iri"
       }, {
@@ -8500,6 +8495,11 @@
         "identifier" : "rangeIncludes",
         "language" : "undefined",
         "value" : "http://www.w3.org/ns/sosa/Actuator",
+        "type" : "iri"
+      }, {
+        "identifier" : "rangeIncludes",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/sosa/Platform",
         "type" : "iri"
       } ],
       "domainIncludes" : [ {
@@ -8570,17 +8570,17 @@
     "baseIri" : "http://www.w3.org/ns/prov",
     "range" : "105",
     "annotations" : {
-      "sharesDefinitionWith" : [ {
-        "identifier" : "sharesDefinitionWith",
-        "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov#Usage",
-        "type" : "iri"
-      } ],
       "inverse" : [ {
         "identifier" : "inverse",
         "language" : "undefined",
         "value" : "qualifiedUsingActivity",
         "type" : "label"
+      } ],
+      "sharesDefinitionWith" : [ {
+        "identifier" : "sharesDefinitionWith",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov#Usage",
+        "type" : "iri"
       } ],
       "component" : [ {
         "identifier" : "component",
@@ -8638,19 +8638,13 @@
     "comment" : {
       "en" : "The confidence level (between 0 and 1) associated with an expanded uncertainty or a prediction interval."
     },
-    "attributes" : [ "datatype", "functional" ],
+    "attributes" : [ "functional", "datatype" ],
     "id" : "350"
   }, {
     "iri" : "http://www.w3.org/ns/prov#wasInfluencedBy",
     "baseIri" : "http://www.w3.org/ns/prov",
     "range" : "296",
     "annotations" : {
-      "inverse" : [ {
-        "identifier" : "inverse",
-        "language" : "undefined",
-        "value" : "influenced",
-        "type" : "label"
-      } ],
       "editorialNote" : [ {
         "identifier" : "editorialNote",
         "language" : "en",
@@ -8662,6 +8656,12 @@
         "language" : "undefined",
         "value" : "http://www.w3.org/ns/prov#Influence",
         "type" : "iri"
+      } ],
+      "inverse" : [ {
+        "identifier" : "inverse",
+        "language" : "undefined",
+        "value" : "influenced",
+        "type" : "label"
       } ],
       "component" : [ {
         "identifier" : "component",
@@ -8731,17 +8731,17 @@
       "domainIncludes" : [ {
         "identifier" : "domainIncludes",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/sosa/Observation",
-        "type" : "iri"
-      }, {
-        "identifier" : "domainIncludes",
-        "language" : "undefined",
         "value" : "http://www.w3.org/ns/sosa/Sampling",
         "type" : "iri"
       }, {
         "identifier" : "domainIncludes",
         "language" : "undefined",
         "value" : "http://www.w3.org/ns/sosa/Actuation",
+        "type" : "iri"
+      }, {
+        "identifier" : "domainIncludes",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/sosa/Observation",
         "type" : "iri"
       } ]
     },
@@ -8767,7 +8767,7 @@
     "comment" : {
       "en" : "The completion time of a reprocessing operation as estimated by the specialized machine cell and reported to production control. Replaces the middleware term 'estimatedCompletionAt'."
     },
-    "attributes" : [ "datatype", "functional" ],
+    "attributes" : [ "functional", "datatype" ],
     "id" : "355"
   }, {
     "iri" : "http://www.w3.org/ns/prov#wasAttributedTo",
@@ -8807,12 +8807,12 @@
       "qualifiedForm" : [ {
         "identifier" : "qualifiedForm",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov#Attribution",
+        "value" : "http://www.w3.org/ns/prov#qualifiedAttribution",
         "type" : "iri"
       }, {
         "identifier" : "qualifiedForm",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov#qualifiedAttribution",
+        "value" : "http://www.w3.org/ns/prov#Attribution",
         "type" : "iri"
       } ]
     },
@@ -8932,17 +8932,17 @@
         "value" : "http://www.w3.org/ns/sosa/Actuation",
         "type" : "iri"
       } ],
-      "domainIncludes" : [ {
-        "identifier" : "domainIncludes",
-        "language" : "undefined",
-        "value" : "http://www.w3.org/ns/sosa/ActuatableProperty",
-        "type" : "iri"
-      } ],
       "example" : [ {
         "identifier" : "example",
         "language" : "en",
         "value" : "In the activity (Actuation) of automatically closing a window if the temperature in a room drops below 20 degrees Celsius, the property on which the Actuator acts upon is the state of the window as it changes from being open to being closed. ",
         "type" : "label"
+      } ],
+      "domainIncludes" : [ {
+        "identifier" : "domainIncludes",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/sosa/ActuatableProperty",
+        "type" : "iri"
       } ]
     },
     "label" : {
@@ -8960,17 +8960,17 @@
     "baseIri" : "http://www.w3.org/ns/prov",
     "range" : "61",
     "annotations" : {
-      "sharesDefinitionWith" : [ {
-        "identifier" : "sharesDefinitionWith",
-        "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov#Activity",
-        "type" : "iri"
-      } ],
       "inverse" : [ {
         "identifier" : "inverse",
         "language" : "undefined",
         "value" : "wasActivityOfInfluence",
         "type" : "label"
+      } ],
+      "sharesDefinitionWith" : [ {
+        "identifier" : "sharesDefinitionWith",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov#Activity",
+        "type" : "iri"
       } ],
       "editorialNote" : [ {
         "identifier" : "editorialNote",
@@ -9289,17 +9289,17 @@
       "domainIncludes" : [ {
         "identifier" : "domainIncludes",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/sosa/Observation",
-        "type" : "iri"
-      }, {
-        "identifier" : "domainIncludes",
-        "language" : "undefined",
         "value" : "http://www.w3.org/ns/sosa/Sampling",
         "type" : "iri"
       }, {
         "identifier" : "domainIncludes",
         "language" : "undefined",
         "value" : "http://www.w3.org/ns/sosa/Actuation",
+        "type" : "iri"
+      }, {
+        "identifier" : "domainIncludes",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/sosa/Observation",
         "type" : "iri"
       } ]
     },
@@ -9365,12 +9365,12 @@
       "qualifiedForm" : [ {
         "identifier" : "qualifiedForm",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov#qualifiedPrimarySource",
+        "value" : "http://www.w3.org/ns/prov#PrimarySource",
         "type" : "iri"
       }, {
         "identifier" : "qualifiedForm",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov#PrimarySource",
+        "value" : "http://www.w3.org/ns/prov#qualifiedPrimarySource",
         "type" : "iri"
       } ]
     },
@@ -9428,17 +9428,17 @@
     "baseIri" : "http://www.w3.org/ns/prov",
     "range" : "293",
     "annotations" : {
-      "inverse" : [ {
-        "identifier" : "inverse",
-        "language" : "undefined",
-        "value" : "wasInfluencedBy",
-        "type" : "label"
-      } ],
       "sharesDefinitionWith" : [ {
         "identifier" : "sharesDefinitionWith",
         "language" : "undefined",
         "value" : "http://www.w3.org/ns/prov#Influence",
         "type" : "iri"
+      } ],
+      "inverse" : [ {
+        "identifier" : "inverse",
+        "language" : "undefined",
+        "value" : "wasInfluencedBy",
+        "type" : "label"
       } ],
       "component" : [ {
         "identifier" : "component",
@@ -9566,16 +9566,16 @@
     "baseIri" : "http://www.w3.org/ns/prov",
     "range" : "319",
     "annotations" : {
-      "inverse" : [ {
-        "identifier" : "inverse",
-        "language" : "undefined",
-        "value" : "hadInfluence",
-        "type" : "label"
-      } ],
       "editorialNote" : [ {
         "identifier" : "editorialNote",
         "language" : "en",
         "value" : "This property and its subproperties are used in the same way as the rdf:object property, i.e. to reference the object of an unqualified prov:wasInfluencedBy or prov:influenced triple.",
+        "type" : "label"
+      } ],
+      "inverse" : [ {
+        "identifier" : "inverse",
+        "language" : "undefined",
+        "value" : "hadInfluence",
         "type" : "label"
       } ],
       "isDefinedBy" : [ {
@@ -9584,16 +9584,16 @@
         "value" : "http://www.w3.org/ns/prov-o#",
         "type" : "iri"
       } ],
-      "dm" : [ {
-        "identifier" : "dm",
-        "language" : "undefined",
-        "value" : "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-influence",
-        "type" : "label"
-      } ],
       "editorsDefinition" : [ {
         "identifier" : "editorsDefinition",
         "language" : "en",
         "value" : "This property is used as part of the qualified influence pattern. Subclasses of prov:Influence use these subproperties to reference the resource (Entity, Agent, or Activity) whose influence is being qualified.",
+        "type" : "label"
+      } ],
+      "dm" : [ {
+        "identifier" : "dm",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-influence",
         "type" : "label"
       } ],
       "category" : [ {
@@ -9719,17 +9719,6 @@
     "attributes" : [ "external", "object" ],
     "id" : "327"
   }, {
-    "iri" : "http://w3id.org/circularfactory/Core#isSubTaskOf",
-    "baseIri" : "http://w3id.org/circularfactory/Core",
-    "range" : "67",
-    "label" : {
-      "IRI-based" : "isSubTaskOf"
-    },
-    "domain" : "67",
-    "subproperty" : [ "113" ],
-    "attributes" : [ "external", "object" ],
-    "id" : "114"
-  }, {
     "iri" : "http://w3id.org/circularfactory/ReprocessingSystem#reprocessesComponent",
     "baseIri" : "http://w3id.org/circularfactory/ReprocessingSystem",
     "range" : "152",
@@ -9744,6 +9733,17 @@
     },
     "attributes" : [ "object" ],
     "id" : "407"
+  }, {
+    "iri" : "http://w3id.org/circularfactory/Core#isSubTaskOf",
+    "baseIri" : "http://w3id.org/circularfactory/Core",
+    "range" : "67",
+    "label" : {
+      "IRI-based" : "isSubTaskOf"
+    },
+    "domain" : "67",
+    "subproperty" : [ "113" ],
+    "attributes" : [ "external", "object" ],
+    "id" : "114"
   }, {
     "iri" : "http://w3id.org/circularfactory/ReprocessingSystem#hasSpectralLag",
     "baseIri" : "http://w3id.org/circularfactory/ReprocessingSystem",
@@ -9790,12 +9790,12 @@
       "qualifiedForm" : [ {
         "identifier" : "qualifiedForm",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov#atTime",
+        "value" : "http://www.w3.org/ns/prov#Invalidation",
         "type" : "iri"
       }, {
         "identifier" : "qualifiedForm",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov#Invalidation",
+        "value" : "http://www.w3.org/ns/prov#atTime",
         "type" : "iri"
       } ]
     },
@@ -9807,7 +9807,7 @@
     "comment" : {
       "en" : "The time at which an entity was invalidated (i.e., no longer usable)."
     },
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "409"
   }, {
     "iri" : "http://www.w3.org/ns/prov#wasInformedBy",
@@ -9841,12 +9841,12 @@
       "qualifiedForm" : [ {
         "identifier" : "qualifiedForm",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov#Communication",
+        "value" : "http://www.w3.org/ns/prov#qualifiedCommunication",
         "type" : "iri"
       }, {
         "identifier" : "qualifiedForm",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov#qualifiedCommunication",
+        "value" : "http://www.w3.org/ns/prov#Communication",
         "type" : "iri"
       } ]
     },
@@ -9868,6 +9868,12 @@
     "baseIri" : "http://www.w3.org/ns/prov",
     "range" : "21",
     "annotations" : {
+      "editorialNote" : [ {
+        "identifier" : "editorialNote",
+        "language" : "en",
+        "value" : "prov:generated is one of few inverse property defined, to allow Activity-oriented assertions in addition to Entity-oriented assertions.",
+        "type" : "label"
+      } ],
       "sharesDefinitionWith" : [ {
         "identifier" : "sharesDefinitionWith",
         "language" : "undefined",
@@ -9878,12 +9884,6 @@
         "identifier" : "inverse",
         "language" : "undefined",
         "value" : "wasGeneratedBy",
-        "type" : "label"
-      } ],
-      "editorialNote" : [ {
-        "identifier" : "editorialNote",
-        "language" : "en",
-        "value" : "prov:generated is one of few inverse property defined, to allow Activity-oriented assertions in addition to Entity-oriented assertions.",
         "type" : "label"
       } ],
       "component" : [ {
@@ -9945,12 +9945,12 @@
       "qualifiedForm" : [ {
         "identifier" : "qualifiedForm",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov#Delegation",
+        "value" : "http://www.w3.org/ns/prov#qualifiedDelegation",
         "type" : "iri"
       }, {
         "identifier" : "qualifiedForm",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/prov#qualifiedDelegation",
+        "value" : "http://www.w3.org/ns/prov#Delegation",
         "type" : "iri"
       } ]
     },
@@ -10020,16 +10020,16 @@
     "baseIri" : "http://www.w3.org/ns/prov",
     "range" : "21",
     "annotations" : {
-      "editorialNote" : [ {
-        "identifier" : "editorialNote",
-        "language" : "en",
-        "value" : "This property behaves in spirit like rdf:object; it references the object of a prov:wasInfluencedBy triple.",
-        "type" : "label"
-      } ],
       "inverse" : [ {
         "identifier" : "inverse",
         "language" : "undefined",
         "value" : "entityOfInfluence",
+        "type" : "label"
+      } ],
+      "editorialNote" : [ {
+        "identifier" : "editorialNote",
+        "language" : "en",
+        "value" : "This property behaves in spirit like rdf:object; it references the object of a prov:wasInfluencedBy triple.",
         "type" : "label"
       } ],
       "isDefinedBy" : [ {
@@ -10129,7 +10129,7 @@
     "comment" : {
       "en" : "The lower bound of the prediction interval of a model-based prediction, in the unit of the quantity value."
     },
-    "attributes" : [ "datatype", "functional" ],
+    "attributes" : [ "functional", "datatype" ],
     "id" : "419"
   }, {
     "range" : "121",
@@ -10266,12 +10266,6 @@
         "value" : "The simple value of an Observation or Actuation or act of Sampling.",
         "type" : "label"
       } ],
-      "example" : [ {
-        "identifier" : "example",
-        "language" : "en",
-        "value" : "For instance, the values 23 or true.",
-        "type" : "label"
-      } ],
       "domainIncludes" : [ {
         "identifier" : "domainIncludes",
         "language" : "undefined",
@@ -10280,13 +10274,19 @@
       }, {
         "identifier" : "domainIncludes",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/sosa/Observation",
+        "value" : "http://www.w3.org/ns/sosa/Actuation",
         "type" : "iri"
       }, {
         "identifier" : "domainIncludes",
         "language" : "undefined",
-        "value" : "http://www.w3.org/ns/sosa/Actuation",
+        "value" : "http://www.w3.org/ns/sosa/Observation",
         "type" : "iri"
+      } ],
+      "example" : [ {
+        "identifier" : "example",
+        "language" : "en",
+        "value" : "For instance, the values 23 or true.",
+        "type" : "label"
       } ]
     },
     "label" : {
@@ -10297,7 +10297,7 @@
     "comment" : {
       "en" : "The simple value of an Observation or Actuation or act of Sampling."
     },
-    "attributes" : [ "datatype", "external" ],
+    "attributes" : [ "external", "datatype" ],
     "id" : "425"
   } ]
 }
